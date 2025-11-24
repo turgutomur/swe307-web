@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>SWE 307 - Big Data Project</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <style>
+        .emp-img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 2px solid #ddd;
+        }
+        .table-custom {
+            margin-top: 30px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+        }
+        .header-title {
+            background-color: #343a40;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header-title">
+        <h1>SWE 307 - Employee Expense Report</h1>
+        <p>Real-time Data Processing with Kafka, Spark & Cassandra</p>
+    </div>
+
+    <div class="container">
+        <table class="table table-hover table-bordered table-custom">
+            <thead class="table-dark">
+                <tr>
+                    <th>Image</th>
+                    <th>Name</th>
+                    <th>Job</th>
+                    <th>Manager ID</th>
+                    <th>Salary</th>
+                    <th>Commission</th>
+                    <th>Department</th>
+                    <th>Total Expense (Spark)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="emp : ${employees}">
+                    <td>
+                        <img th:src="@{'/image/' + ${emp.empno} + '.jpg'}" class="emp-img" alt="Emp Image">
+                    </td>
+                    <td th:text="${emp.ename}">Name</td>
+                    <td th:text="${emp.job}">Job</td>
+                    <td th:text="${emp.mgr}">Mgr</td>
+                    <td th:text="${emp.sal} + ' $'">Sal</td>
+                    <td th:text="${emp.comm}">Comm</td>
+                    <td th:text="${emp.deptno}">Dept</td>
+                    <td>
+                        <span th:text="${emp.totalExpense} + ' $'"
+                              class="badge rounded-pill"
+                              th:classappend="${emp.totalExpense > 5000 ? 'bg-danger' : 'bg-success'}">
+                        </span>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</body>
+</html>
